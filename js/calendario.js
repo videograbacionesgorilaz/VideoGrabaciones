@@ -2,7 +2,7 @@
    GORILAZ — calendario.js
    =============================================
 
-   *** AQUÍ AGREGAS LAS FECHAS OCUPADAS ***
+   *** FECHAS OCUPADAS ***
    Formato: 'YYYY-MM-DD'
 */
 const FECHAS_OCUPADAS = [
@@ -13,7 +13,10 @@ const FECHAS_OCUPADAS = [
   '2026-08-15',
   '2026-09-12',
   '2026-10-17',
+  '2026-11-07',
   '2026-11-14',
+  '2026-11-21',
+  '2026-11-28',
   '2026-12-19',
   '2027-01-02',
   // Fechas
