@@ -1,0 +1,189 @@
+/* =============================================
+   GORILAZ — depth-carousel.css
+   Carrusel 3D con profundidad (estilo React Bits, JS puro)
+   ============================================= */
+.depth-carousel {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.depth-carousel:active { cursor: grabbing; }
+.depth-carousel:focus-visible {
+  outline: 2px solid rgba(201,168,76,0.6);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.depth-carousel__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.depth-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  overflow: hidden;
+  background: #0b0d12;
+  border: 1px solid rgba(201,168,76,0.18);
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.7),
+    0 8px 20px -10px rgba(0,0,0,0.5);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.depth-carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;   /* no corta las caras */
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.depth-carousel__tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Flechas */
+.depth-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3000;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 999px;
+  background: rgba(10,10,10,0.6);
+  backdrop-filter: blur(8px);
+  color: var(--gold);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.depth-carousel__arrow:hover {
+  background: rgba(201,168,76,0.15);
+  border-color: var(--gold);
+}
+.depth-carousel__arrow:active { transform: translateY(-50%) scale(0.94); }
+.depth-carousel__arrow--prev { left: 8px; }
+.depth-carousel__arrow--next { right: 8px; }
+
+/* Puntos */
+.depth-carousel__dots {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(10,10,10,0.5);
+  backdrop-filter: blur(6px);
+  max-width: 92%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.depth-carousel__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.depth-carousel__dot.is-active {
+  width: 20px;
+  background: var(--gold);
+}
+
+/* ---------- Pie con los datos de la quinceañera ---------- */
+.dc-caption {
+  text-align: center;
+  margin-top: 2.2rem;
+  min-height: 150px;
+}
+.dc-caption__tipo {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: rgba(201,168,76,0.12);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  margin-bottom: 0.8rem;
+}
+.dc-caption__tipo.is-mixto {
+  background: rgba(160,100,255,0.12);
+  color: #c0a0ff;
+  border-color: rgba(160,100,255,0.28);
+}
+.dc-caption__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.dc-caption__date {
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 1.2rem;
+}
+.dc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.8rem 1.8rem;
+  border: 1px solid rgba(201,168,76,0.45);
+  border-radius: var(--radius-sm);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+.dc-btn:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .depth-carousel { height: 470px; }
+  .depth-carousel__arrow { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-carousel__card { will-change: auto; }
+  .depth-carousel__arrow, .depth-carousel__dot { transition: none; }
+}
