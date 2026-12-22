@@ -9,275 +9,45 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/depth-carousel.css" />
   <style>
     .page-hero {
-      min-height: 40vh;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: calc(var(--nav-h) + 3rem) 2rem 3.5rem;
-      text-align: center;
+      min-height: 40vh; display: flex; align-items: flex-end; justify-content: center;
+      padding: calc(var(--nav-h) + 3rem) 2rem 3.5rem; text-align: center;
       background:
         radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.1) 0%, transparent 65%),
         radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 50%),
         linear-gradient(180deg, #0A0A0A 0%, #111 100%);
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
     }
     .page-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
+      content: ''; position: absolute; inset: 0; pointer-events: none;
       background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      pointer-events: none;
     }
     .page-hero-content { position: relative; z-index: 1; }
-    .page-eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.75rem;
-    }
-    .page-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-    .page-title .roman {
-      color: var(--gold);
-    }
-    .page-desc {
-      font-size: 0.95rem;
-      color: var(--gray-2);
-      font-weight: 300;
-      max-width: 480px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
-    .page-gold-line {
-      width: 50px;
-      height: 2px;
-      background: var(--gold);
-      margin: 1.2rem auto 0;
-    }
+    .page-eyebrow { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .page-title { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
+    .page-title .roman { color: var(--gold); }
+    .page-desc { font-size: 0.95rem; color: var(--gray-2); font-weight: 300; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+    .page-gold-line { width: 50px; height: 2px; background: var(--gold); margin: 1.2rem auto 0; }
 
-    /* ===== EVENTOS ===== */
-    .eventos-section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 5rem 2rem 6rem;
-    }
+    .eventos-section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem 6rem; }
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gray-3);
-      margin-bottom: 3rem;
-      transition: color var(--transition);
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gray-3); margin-bottom: 3rem; transition: color var(--transition);
     }
     .back-link:hover { color: var(--gold); }
     .back-arrow { transition: transform var(--transition); }
     .back-link:hover .back-arrow { transform: translateX(-4px); }
 
-    /* Contador */
-    .eventos-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .eventos-count {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gray-4);
-    }
-    .eventos-count span {
-      color: var(--gold);
-      font-family: var(--font-display);
-      font-size: 1rem;
-      margin-right: 6px;
-    }
-
-    /* Grid de eventos */
-    .eventos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
-    }
-
-    .evento-card {
-      background: var(--dark-2);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-      position: relative;
-    }
-    .evento-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(201,168,76,0.35);
-      box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 20px rgba(201,168,76,0.07);
-    }
-
-    /* Cabecera decorativa de la tarjeta */
-    .evento-card-header {
-      height: 320px;
-      background: linear-gradient(135deg, #1a1a1a, #222);
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(201,168,76,0.1);
-    }
-    .evento-card-header img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      opacity: 0.95;
-      transition: transform 0.5s ease, opacity var(--transition);
-    }
-    .evento-card:hover .evento-card-header img {
-      transform: scale(1.04);
-      opacity: 1;
-    }
-    /* Gradiente solo en la parte baja para el nombre */
-    .evento-card-header::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 38%;
-      background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
-      z-index: 1;
-      pointer-events: none;
-    }
-    /* Nombre encima de la foto */
-    .foto-nombre-overlay {
-      position: relative;
-      z-index: 2;
-      padding: 0 1rem 0.9rem;
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      color: #fff;
-      letter-spacing: 0.06em;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.7);
-    }
-
-    /* Tipo badge */
-    .tipo-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 3px;
-      z-index: 2;
-    }
-    .tipo-video {
-      background: rgba(201,168,76,0.15);
-      color: var(--gold);
-      border: 1px solid rgba(201,168,76,0.3);
-    }
-    .tipo-fotos {
-      background: rgba(100,160,255,0.12);
-      color: #7eb8ff;
-      border: 1px solid rgba(100,160,255,0.25);
-    }
-    .tipo-mixto {
-      background: rgba(160,100,255,0.12);
-      color: #c0a0ff;
-      border: 1px solid rgba(160,100,255,0.25);
-    }
-
-    .evento-card-body {
-      padding: 1.4rem 1.5rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      flex: 1;
-    }
-    .evento-nombre {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      color: var(--white);
-      letter-spacing: 0.05em;
-    }
-    .evento-fecha {
-      font-size: 0.75rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      opacity: 0.8;
-    }
-    .evento-separador {
-      height: 1px;
-      background: rgba(255,255,255,0.05);
-      margin: 0.4rem 0;
-    }
-
-    .btn-ver {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 0.4rem;
-      padding: 0.7rem 1.2rem;
-      background: transparent;
-      border: 1px solid rgba(201,168,76,0.35);
-      border-radius: var(--radius-sm);
-      color: var(--gold);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      transition: background var(--transition), border-color var(--transition), transform var(--transition);
-    }
-    .btn-ver:hover {
-      background: rgba(201,168,76,0.1);
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-    .btn-ver svg { flex-shrink: 0; }
-
-    /* Video local */
-    .video-local-wrap {
-      margin-top: 0.6rem;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: #000;
-    }
-    .video-local-wrap video {
-      width: 100%;
-      display: block;
-      max-height: 200px;
-    }
-
-    @media (max-width: 900px) {
-      .eventos-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 580px) {
-      .eventos-grid { grid-template-columns: 1fr; }
-    }
+    .eventos-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+    .eventos-count { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-4); }
+    .eventos-count span { color: var(--gold); font-family: var(--font-display); font-size: 1rem; margin-right: 6px; }
+    .dc-hint { font-size: 0.72rem; color: var(--gray-3); letter-spacing: 0.05em; }
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="../index.html" class="nav-logo">
@@ -295,7 +65,6 @@
     </div>
   </nav>
 
-  <!-- HERO -->
   <header class="page-hero">
     <div class="page-hero-content">
       <p class="page-eyebrow">Momentos que brillan para siempre</p>
@@ -305,7 +74,6 @@
     </div>
   </header>
 
-  <!-- EVENTOS -->
   <section class="eventos-section">
 
     <a href="../index.html" class="back-link reveal">
@@ -314,249 +82,92 @@
 
     <div class="eventos-meta reveal">
       <p class="eventos-count"><span>13</span> eventos registrados</p>
+      <p class="dc-hint">Arrastra, usa las flechas o toca una foto para traerla al frente</p>
     </div>
 
-    <div class="eventos-grid">
+    <div class="depth-carousel" id="depthCarousel" role="group" aria-roledescription="carousel" aria-label="Galería de XV Años" tabindex="0">
+      <div class="depth-carousel__stage">
 
-      <!-- 1. Romina -->
-      <div class="evento-card reveal reveal-delay-1">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/romina.jpg" alt="Romina" />
-          <div class="foto-nombre-overlay">Romina</div>
-          <span class="tipo-badge tipo-video">Video</span>
+        <div class="depth-carousel__card" data-nombre="Romina" data-fecha="26 de diciembre, 2025" data-tipo="Video" data-link="https://www.facebook.com/share/v/17N9vsR3qU/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/romina.jpg" alt="Romina" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
         </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Romina</h2>
-          <p class="evento-fecha">26 de diciembre, 2025</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/v/17N9vsR3qU/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
+
+        <div class="depth-carousel__card" data-nombre="Guadalupe" data-fecha="20 de diciembre, 2025" data-tipo="Video" data-link="https://www.facebook.com/share/v/1L2eMExMnJ/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/guadalupe.jpg" alt="Guadalupe" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
         </div>
+
+        <div class="depth-carousel__card" data-nombre="Andrea" data-fecha="18 de octubre, 2025" data-tipo="Fotos y Video" data-link="https://www.facebook.com/share/r/1DfjMaNZaq/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/andrea.jpg" alt="Andrea" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Perla" data-fecha="4 de octubre, 2025" data-tipo="Fotos y Video" data-link="https://www.facebook.com/share/r/14enmdXsucY/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/perla.jpg" alt="Perla" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Abryl" data-fecha="26 de abril, 2025" data-tipo="Video" data-link="https://www.facebook.com/share/v/1Fq9pmLU9n/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/abryl.jpg" alt="Abryl" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Valeria" data-fecha="14 de septiembre, 2024" data-tipo="Video" data-link="https://www.facebook.com/share/p/1KbPsrFcEf/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/valeria.jpg" alt="Valeria" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Danna" data-fecha="3 de agosto, 2024" data-tipo="Video" data-link="https://www.facebook.com/share/p/1CoisFLif3/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/danna.jpg" alt="Danna" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Lizbeth" data-fecha="26 de abril, 2024" data-tipo="Video" data-link="https://www.facebook.com/share/p/1JwcsFG5zc/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/lizbeth.jpg" alt="Lizbeth" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Mayte" data-fecha="21 de octubre, 2023" data-tipo="Video" data-link="https://www.facebook.com/share/p/1DD9uUCR5F/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/mayte.jpg" alt="Mayte" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Maria Fernanda" data-fecha="17 de octubre, 2023" data-tipo="Video" data-link="https://www.facebook.com/share/p/1GXceo7L1n/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/maria-fernanda.jpg" alt="Maria Fernanda" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Vanesa" data-fecha="9 de septiembre, 2023" data-tipo="Video" data-link="https://www.facebook.com/share/p/1DbJrH3pZn/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/vanesa.jpg" alt="Vanesa" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Dani" data-fecha="2 de junio, 2023" data-tipo="Video" data-link="https://www.facebook.com/share/p/1D2EHwesN1/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/dani.jpg" alt="Dani" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
+        <div class="depth-carousel__card" data-nombre="Estefanía Reyes" data-fecha="9 de noviembre, 2019" data-tipo="Video" data-link="https://www.facebook.com/share/p/19QMTAfVdR/">
+          <img class="depth-carousel__img" src="../images/servicios/15anos/estefania.jpg" alt="Estefanía Reyes" draggable="false" />
+          <span class="depth-carousel__tint" style="background:#05060a"></span>
+        </div>
+
       </div>
-
-      <!-- 2. Guadalupe -->
-      <div class="evento-card reveal reveal-delay-2">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/guadalupe.jpg" alt="Guadalupe" />
-          <div class="foto-nombre-overlay">Guadalupe</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Guadalupe</h2>
-          <p class="evento-fecha">20 de diciembre, 2025</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/v/1L2eMExMnJ/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 3. Andrea -->
-      <div class="evento-card reveal reveal-delay-3">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/andrea.jpg" alt="Andrea" />
-          <div class="foto-nombre-overlay">Andrea</div>
-          <span class="tipo-badge tipo-mixto">Fotos y Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Andrea</h2>
-          <p class="evento-fecha">18 de octubre, 2025</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/r/1DfjMaNZaq/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 4. Perla -->
-      <div class="evento-card reveal reveal-delay-4">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/perla.jpg" alt="Perla" />
-          <div class="foto-nombre-overlay">Perla</div>
-          <span class="tipo-badge tipo-mixto">Fotos y Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Perla</h2>
-          <p class="evento-fecha">4 de octubre, 2025</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/r/14enmdXsucY/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 5. Abryl -->
-      <div class="evento-card reveal reveal-delay-5">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/abryl.jpg" alt="Abryl" />
-          <div class="foto-nombre-overlay">Abryl</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Abryl</h2>
-          <p class="evento-fecha">26 de abril, 2025</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/v/1Fq9pmLU9n/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 6. Valeria -->
-      <div class="evento-card reveal reveal-delay-6">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/valeria.jpg" alt="Valeria" />
-          <div class="foto-nombre-overlay">Valeria</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Valeria</h2>
-          <p class="evento-fecha">14 de septiembre, 2024</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1KbPsrFcEf/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 7. Danna -->
-      <div class="evento-card reveal reveal-delay-1">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/danna.jpg" alt="Danna" />
-          <div class="foto-nombre-overlay">Danna</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Danna</h2>
-          <p class="evento-fecha">3 de agosto, 2024</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1CoisFLif3/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 8. Lizbeth -->
-      <div class="evento-card reveal reveal-delay-2">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/lizbeth.jpg" alt="Lizbeth" />
-          <div class="foto-nombre-overlay">Lizbeth</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Lizbeth</h2>
-          <p class="evento-fecha">26 de abril, 2024</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1JwcsFG5zc/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 9. Mayte -->
-      <div class="evento-card reveal reveal-delay-3">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/mayte.jpg" alt="Mayte" />
-          <div class="foto-nombre-overlay">Mayte</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Mayte</h2>
-          <p class="evento-fecha">21 de octubre, 2023</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1DD9uUCR5F/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 10. Maria Fernanda -->
-      <div class="evento-card reveal reveal-delay-4">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/maria-fernanda.jpg" alt="Maria Fernanda" />
-          <div class="foto-nombre-overlay">Maria Fernanda</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Maria Fernanda</h2>
-          <p class="evento-fecha">17 de octubre, 2023</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1GXceo7L1n/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 11. Vanesa -->
-      <div class="evento-card reveal reveal-delay-5">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/vanesa.jpg" alt="Vanesa" />
-          <div class="foto-nombre-overlay">Vanesa</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Vanesa</h2>
-          <p class="evento-fecha">9 de septiembre, 2023</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1DbJrH3pZn/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 12. Dani -->
-      <div class="evento-card reveal reveal-delay-6">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/dani.jpg" alt="Dani" />
-          <div class="foto-nombre-overlay">Dani</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Dani</h2>
-          <p class="evento-fecha">2 de junio, 2023</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/1D2EHwesN1/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- 13. Estefanía Reyes -->
-      <div class="evento-card reveal reveal-delay-1">
-        <div class="evento-card-header">
-          <img src="../images/servicios/15anos/estefania.jpg" alt="Estefanía Reyes" />
-          <div class="foto-nombre-overlay">Estefanía Reyes</div>
-          <span class="tipo-badge tipo-video">Video</span>
-        </div>
-        <div class="evento-card-body">
-          <h2 class="evento-nombre">Estefanía Reyes</h2>
-          <p class="evento-fecha">9 de noviembre, 2019</p>
-          <div class="evento-separador"></div>
-          <a href="https://www.facebook.com/share/p/19QMTAfVdR/" target="_blank" rel="noopener" class="btn-ver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Ver en Facebook
-          </a>
-        </div>
-      </div>
-      
-
     </div>
+
+    <div class="dc-caption" id="dcCaption" aria-live="polite">
+      <span class="dc-caption__tipo" id="dcTipo"></span>
+      <h2 class="dc-caption__name" id="dcNombre"></h2>
+      <p class="dc-caption__date" id="dcFecha"></p>
+      <a class="dc-btn" id="dcLink" href="#" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Ver en Facebook
+      </a>
+    </div>
+
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-logo">
@@ -574,5 +185,7 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="../js/depth-carousel.js"></script>
 </body>
 </html>
